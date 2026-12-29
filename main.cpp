@@ -9,7 +9,8 @@ public:
     string roll, name;
     double marks;
 
-    Student(string r, string n, double m) : roll(r), name(n), marks(m) {
+    Student(string r, string n, double m)
+        : roll(r), name(n), marks(m) {
         if (!(m >= 0 && m <= 100))
             throw invalid_argument("Marks must be between 0 and 100");
     }
@@ -39,8 +40,12 @@ public:
 
     double average() const {
         if (students.empty()) return 0;
+
         double total = 0;
-        for (const auto& item : students) total += item.second.marks;
+
+        for (const auto& item : students)
+            total += item.second.marks;
+
         return total / students.size();
     }
 };
@@ -54,25 +59,41 @@ string ask(const string& label) {
 
 int main() {
     GradeBook book;
+
+    // New feature: Welcome message
+    cout << "Welcome to Student Grade Manager" << endl;
+
     while (cin) {
         string choice = ask("1.Add 2.Search 3.Average 4.Exit: ");
+
         try {
             if (choice == "1") {
                 string roll = ask("Roll: ");
                 string name = ask("Name: ");
+
                 book.add(Student(roll, name, stod(ask("Marks: "))));
+
                 cout << "Student added\n";
+
             } else if (choice == "2") {
                 const Student* s = book.find(ask("Roll: "));
-                if (s) cout << s->name << ": " << s->marks << " (" << s->grade() << ")\n";
-                else cout << "Not found\n";
+
+                if (s)
+                    cout << s->name << ": " << s->marks
+                         << " (" << s->grade() << ")\n";
+                else
+                    cout << "Not found\n";
+
             } else if (choice == "3") {
                 cout << "Average: " << book.average() << "\n";
+
             } else if (choice == "4") {
                 break;
+
             } else {
                 cout << "Invalid choice\n";
             }
+
         } catch (const exception& e) {
             cout << "Error: " << e.what() << "\n";
         }
